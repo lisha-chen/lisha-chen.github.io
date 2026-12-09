@@ -6,7 +6,7 @@
 <meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <link rel="icon" href="./figures/UR-icon.png">
-<link rel="stylesheet" href="main.css?v=20261011-header-alignment" type="text/css" />
+<link rel="stylesheet" href="main.css?v=20261209-menu-spacing" type="text/css" />
 <link rel="stylesheet" href="list-spacing.css?v=20261009-markers" type="text/css" />
 <link rel="stylesheet" href="scrollbars.css?v=20261011-overflow-arrows" type="text/css" />
 <link rel="stylesheet" href="font-awesome/css/font-awesome.min.css">
@@ -26,22 +26,54 @@ MathJax.Hub.Config({
     margin-bottom: 0.8em;
 }
 .seminar-resources summary {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
     width: fit-content;
     max-width: 100%;
     box-sizing: border-box;
-    list-style-position: inside;
+    vertical-align: middle;
+    list-style: none;
+    background: transparent;
     color: #14003a;
     border: 1px solid #14003a;
     border-radius: 3px;
-    padding: 1px 6px;
+    padding: 1px 6px 1px 18px;
+    font: inherit;
     font-size: 16px;
     line-height: 1.5;
+    text-decoration: none;
     cursor: pointer;
+}
+.seminar-resources summary::-webkit-details-marker {
+    display: none;
+}
+.seminar-resources summary::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 6px solid #14003a;
+    transform: translateY(-50%);
+    transition: transform 0.15s ease;
+}
+.seminar-resources[open] summary::before {
+    transform: translateY(-50%) rotate(90deg);
 }
 .seminar-resources summary:hover,
 .seminar-resources summary:focus-visible {
     background-color: #14003a;
     color: white;
+    border-color: #14003a;
+    text-decoration: none;
+}
+.seminar-resources summary:hover::before,
+.seminar-resources summary:focus-visible::before {
+    border-left-color: white;
 }
 .seminar-table-scroll {
     margin-top: 0.5em;
@@ -165,7 +197,7 @@ MathJax.Hub.Config({
             <th scope="col">Seminar date</th>
             <th scope="col">Loc</th>
             <th scope="col">Title</th>
-            <th scope="col">Slide link</th>
+            <th scope="col">Slides</th>
           </tr>
         </thead>
         <tbody>
@@ -174,35 +206,35 @@ MathJax.Hub.Config({
             <td><time datetime="2026-12-02">Dec 2, 2026</time></td>
             <td>601 CSB</td>
             <td><a href="https://hajim.rochester.edu/ece/news-events/events/2026/2026-12-d02_liang_yingbin_event.html">RL Post-Training Unveiled: How Transformers Learn to Reason and Search</a></td>
-            <td>slide</td>
+            <td>slides</td>
           </tr>
           <tr>
             <td>Litian Liu</td>
             <td><time datetime="2026-10-21">Oct 21, 2026</time></td>
             <td>601 CSB</td>
             <td><a href="https://hajim.rochester.edu/ece/news-events/events/2026/2026-10-21_liu.html">Detecting Uncertainty to Enhance AI Reliability</a></td>
-            <td>slide</td>
+            <td>slides</td>
           </tr>
           <tr>
             <td>Qing Qu</td>
             <td><time datetime="2026-10-16">Oct 16, 2026</time></td>
             <td>601 CSB</td>
             <td><a href="https://hajim.rochester.edu/ece/news-events/events/2026/2026-10-16_qu-seminar.html">Training Task Diversity Shapes In-Context Learning via Low-Dimensional Subspaces</a></td>
-            <td><a href="files/seminar/slides_1016_QingQu.pdf">slide</a></td>
+            <td><a href="files/seminar/slides_1016_QingQu.pdf">slides</a></td>
           </tr>
           <tr>
             <td>Lisha Chen</td>
             <td><time datetime="2026-10-14">Oct 14, 2026</time></td>
             <td>601 CSB</td>
             <td><a href="https://hajim.rochester.edu/ece/news-events/events/2026/2026-10-14_chen.html">Preference-Guided Multi-Objective Learning: Covering and Targeting the Pareto Front</a></td>
-            <td>slide</td>
+            <td>slides</td>
           </tr>
           <tr>
             <td>Shiqian Ma</td>
             <td><time datetime="2026-09-30">Sep 30, 2026</time></td>
             <td>601 CSB</td>
             <td><a href="https://hajim.rochester.edu/ece/news-events/events/2026/2026-09-08_ma_shiqian_event.html">Demystifying Manifold Constraints in LLM Pre-Training</a></td>
-            <td><a href="files/seminar/slides_0930_ShiqianMa.pdf">slide</a></td>
+            <td><a href="files/seminar/slides_0930_ShiqianMa.pdf">slides</a></td>
           </tr>
         </tbody>
       </table>

@@ -133,7 +133,9 @@ div#layout-menu {
 
 #layout-menu a {
 	padding: 0px;
-	line-height: 2;
+	line-height: 1.25;
+	border-bottom: 1px solid transparent;
+	white-space: nowrap;
 }
 
 
@@ -222,6 +224,10 @@ div.menu-category {
 }
 
 div.menu-item {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	height: 36px;
 	font-size: 16px;
 	padding-left: 25px;
 	padding-right: 20px;

@@ -26,41 +26,62 @@ MathJax.Hub.Config({
         border-bottom: none;
     }
     .news-filters {
+        position: relative;
+        isolation: isolate;
         display: flex;
         align-items: flex-end;
         flex-wrap: wrap;
         gap: 4px;
-        border-bottom: 1.5px solid #b6b5bc;
         margin: 0 0 16px;
         padding-left: 3px;
     }
+    .news-filters::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        height: 1.5px;
+        background-color: #b6b5bc;
+        z-index: 1;
+        pointer-events: none;
+    }
     .news-filter {
+        position: relative;
+        display: inline-grid;
+        flex: 0 0 auto;
         box-sizing: border-box;
-        margin: 0 0 -1.5px;
+        margin: 0;
         padding: 8px 22px;
         border: 1px solid #b6b5bc;
-        border-bottom-width: 1.5px;
+        border-bottom: 1.5px solid transparent;
         border-radius: 4px 4px 0 0;
         background: transparent;
         color: #7a6993;
         font: inherit;
         font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
         font-size: 14px;
+        font-weight: 400;
         line-height: 1.5;
         white-space: nowrap;
         cursor: pointer;
     }
+    .news-filter > span {
+        grid-area: 1 / 1;
+    }
+    /* Reserve the width of the selected (semibold) label in every state. */
+    .news-filter-size {
+        visibility: hidden;
+        font-weight: 600;
+    }
     .news-filter[aria-pressed="true"] {
+        z-index: 2;
+        background-color: #f5f3f7;
         color: #14003a;
         font-weight: 600;
-        border-bottom-color: #f5f3f7;
     }
     .news-filter:hover {
         color: #14003a;
         background-color: #f0ecf1;
-    }
-    .news-filter[aria-pressed="true"]:hover {
-        border-bottom-color: #f0ecf1;
     }
     .news-filter:focus-visible {
         outline: 2px solid #8b7cb0;
@@ -316,9 +337,9 @@ If you are interested, please check out more details <a href="https://lisha-chen
 
 <h2 id="news-heading">News</h2>
 <div class="news-filters" role="group" aria-label="Filter news">
-    <button type="button" class="news-filter" data-news-filter="all" aria-pressed="true" aria-controls="news-list">All</button>
-    <button type="button" class="news-filter" data-news-filter="travel" aria-pressed="false" aria-controls="news-list">Travel&amp;talks</button>
-    <button type="button" class="news-filter" data-news-filter="papers" aria-pressed="false" aria-controls="news-list">Papers</button>
+    <button type="button" class="news-filter" data-news-filter="all" aria-pressed="true" aria-controls="news-list"><span>All</span><span class="news-filter-size" aria-hidden="true">All</span></button>
+    <button type="button" class="news-filter" data-news-filter="travel" aria-pressed="false" aria-controls="news-list"><span>Travel&amp;talks</span><span class="news-filter-size" aria-hidden="true">Travel&amp;talks</span></button>
+    <button type="button" class="news-filter" data-news-filter="papers" aria-pressed="false" aria-controls="news-list"><span>Papers</span><span class="news-filter-size" aria-hidden="true">Papers</span></button>
 </div>
 <div id="news-list" class="news-section" role="region" aria-labelledby="news-heading" tabindex="0">
 <table class="news-table" aria-labelledby="news-heading">
@@ -360,7 +381,13 @@ If you are interested, please check out more details <a href="https://lisha-chen
     <tr data-news-category="travel">
       <th scope="row"><time datetime="2026-11">Nov 2026</time></th>
       <td>
-        <p>I gave a talk at the UIUC Machine Learning Seminar. Thanks to the hosts for the invitation!</p>
+        <p>I gave a talk at the UR GIDS-AI Seminar. Thanks for the host and the invitation!</p>
+      </td>
+    </tr>
+    <tr data-news-category="travel">
+      <th scope="row"><time datetime="2026-11">Nov 2026</time></th>
+      <td>
+        <p>I gave a talk at the UIUC Machine Learning Seminar. Thanks for the host and the invitation!</p>
       </td>
     </tr>
     <tr data-news-category="travel">
@@ -416,13 +443,19 @@ If you are interested, please check out more details <a href="https://lisha-chen
     <tr data-news-category="travel">
       <th scope="row"><time datetime="2026-09">Sep 2026</time></th>
       <td>
-        <p>I gave a talk at the OSU ECE department seminar on our recent work on preference-guided multi-objective learning. Thanks to the hosts for the invitation!</p>
+        <p>I gave a talk at the OSU ECE department seminar on our recent work on preference-guided multi-objective learning. Thanks for the host and the invitation!</p>
       </td>
     </tr>
     <tr data-news-category="other">
       <th scope="row"><time datetime="2026-08">Aug 2026</time></th>
       <td>
         <p>Grateful to receive the support from <a href="https://thinkingmachines.ai/news/tinker-research-and-teaching-grants/">Tinker Research Grant</a> and <a href="https://www.rochester.edu/coe/">COE</a>.</p>
+      </td>
+    </tr>
+    <tr data-news-category="travel">
+      <th scope="row"><time datetime="2026-08">Aug 2026</time></th>
+      <td>
+        <p>I attended <a href="https://bileveloptimization.org/icbo/2026/index.html">ICBO 2026</a> in Pittsburgh, PA.</p>
       </td>
     </tr>
     <tr data-news-category="papers">
@@ -439,6 +472,12 @@ If you are interested, please check out more details <a href="https://lisha-chen
         <a href="https://ieeexplore.ieee.org/abstract/document/11461970">BIRQ: Bi-level self-labeling random quantization for self-supervised speech recognition</a></p>
       </td>
     </tr>
+    <tr data-news-category="travel">
+      <th scope="row"><time datetime="2026-02">Feb 2026</time></th>
+      <td>
+        <p>I attended <a href="https://ita.ucsd.edu/workshop/">ITA 2026</a> in San Diego, CA.</p>
+      </td>
+    </tr>
     <tr data-news-category="other">
       <th scope="row"><time datetime="2025-12">Dec 2025</time></th>
       <td>
@@ -450,6 +489,12 @@ If you are interested, please check out more details <a href="https://lisha-chen
       <td>
         <p>A new preprint on bilevel optimization is out. <br />
         <a href="https://arxiv.org/pdf/2511.16796">Efficient Penalty-Based Bilevel Methods: Improved Analysis, Novel Updates, and Flatness Condition</a></p>
+      </td>
+    </tr>
+    <tr data-news-category="travel">
+      <th scope="row"><time datetime="2025-10">Oct 2025</time></th>
+      <td>
+        <p>I attended <a href="https://www.asilomarsscconf.org/">Asilomar 2025</a> in Pacific Grove, CA.</p>
       </td>
     </tr>
     <tr data-news-category="papers">
@@ -471,6 +516,12 @@ If you are interested, please check out more details <a href="https://lisha-chen
       <th scope="row"><time datetime="2025-03">Mar 2025</time></th>
       <td>
         <p>I have successfully defended my thesis. Sincere thanks to my committee members for their guidance and support. </p>
+      </td>
+    </tr>
+    <tr data-news-category="travel">
+      <th scope="row"><time datetime="2025-03">Mar 2025</time></th>
+      <td>
+        <p>I attended <a href="https://2025.cpal.cc/">CPAL 2025</a> in Stanford, CA.</p>
       </td>
     </tr>
     <tr data-news-category="papers">

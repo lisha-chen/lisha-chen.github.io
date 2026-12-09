@@ -99,13 +99,19 @@ MathJax.Hub.Config({
     width: 17%;
     white-space: nowrap;
 }
+.seminar-table-scroll th:nth-child(2),
+.seminar-table-scroll th:last-child {
+    width: 1%;
+}
 .seminar-table-scroll th:nth-child(3) {
     width: 8%;
 }
 .seminar-table-scroll th:nth-child(4) {
     width: 43%;
 }
-.seminar-table-scroll time {
+.seminar-table-scroll time,
+.seminar-table-scroll th:last-child,
+.seminar-table-scroll td:last-child {
     white-space: nowrap;
 }
 @media (max-width: 600px) {
@@ -113,9 +119,6 @@ MathJax.Hub.Config({
     .seminar-table-scroll td {
         padding-inline: 0.35em;
         font-size: 0.875rem;
-    }
-    .seminar-table-scroll time {
-        white-space: normal;
     }
 }
 </style>
@@ -194,7 +197,7 @@ MathJax.Hub.Config({
         <thead>
           <tr>
             <th scope="col">Presenter</th>
-            <th scope="col">Seminar date</th>
+            <th scope="col">Date</th>
             <th scope="col">Loc</th>
             <th scope="col">Title</th>
             <th scope="col">Slides</th>
@@ -203,35 +206,35 @@ MathJax.Hub.Config({
         <tbody>
           <tr>
             <td>Yingbin Liang</td>
-            <td><time datetime="2026-12-02">Dec 2, 2026</time></td>
+            <td><time datetime="2026-12-02">Dec 2</time></td>
             <td>601 CSB</td>
             <td><a href="https://hajim.rochester.edu/ece/news-events/events/2026/2026-12-d02_liang_yingbin_event.html">RL Post-Training Unveiled: How Transformers Learn to Reason and Search</a></td>
             <td>slides</td>
           </tr>
           <tr>
             <td>Litian Liu</td>
-            <td><time datetime="2026-10-21">Oct 21, 2026</time></td>
+            <td><time datetime="2026-10-21">Oct 21</time></td>
             <td>601 CSB</td>
             <td><a href="https://hajim.rochester.edu/ece/news-events/events/2026/2026-10-21_liu.html">Detecting Uncertainty to Enhance AI Reliability</a></td>
-            <td>slides</td>
+            <td>N/A</td>
           </tr>
           <tr>
             <td>Qing Qu</td>
-            <td><time datetime="2026-10-16">Oct 16, 2026</time></td>
+            <td><time datetime="2026-10-16">Oct 16</time></td>
             <td>601 CSB</td>
             <td><a href="https://hajim.rochester.edu/ece/news-events/events/2026/2026-10-16_qu-seminar.html">Training Task Diversity Shapes In-Context Learning via Low-Dimensional Subspaces</a></td>
             <td><a href="files/seminar/slides_1016_QingQu.pdf">slides</a></td>
           </tr>
           <tr>
             <td>Lisha Chen</td>
-            <td><time datetime="2026-10-14">Oct 14, 2026</time></td>
+            <td><time datetime="2026-10-14">Oct 14</time></td>
             <td>601 CSB</td>
             <td><a href="https://hajim.rochester.edu/ece/news-events/events/2026/2026-10-14_chen.html">Preference-Guided Multi-Objective Learning: Covering and Targeting the Pareto Front</a></td>
-            <td>slides</td>
+            <td><a href="files/seminar/slides_1014_LishaChen.pdf">slides</a></td>
           </tr>
           <tr>
             <td>Shiqian Ma</td>
-            <td><time datetime="2026-09-30">Sep 30, 2026</time></td>
+            <td><time datetime="2026-09-30">Sep 30</time></td>
             <td>601 CSB</td>
             <td><a href="https://hajim.rochester.edu/ece/news-events/events/2026/2026-09-08_ma_shiqian_event.html">Demystifying Manifold Constraints in LLM Pre-Training</a></td>
             <td><a href="files/seminar/slides_0930_ShiqianMa.pdf">slides</a></td>

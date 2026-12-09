@@ -58,8 +58,6 @@ MathJax.Hub.Config({
         background: transparent;
         color: #7a6993;
         font: inherit;
-        font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-        font-size: 14px;
         font-weight: 400;
         line-height: 1.5;
         white-space: nowrap;
@@ -170,10 +168,14 @@ MathJax.Hub.Config({
         border-radius: 3px;
         padding: 1px 6px;
         font: inherit;
-        font-size: 16px;
         line-height: 1.5;
         text-decoration: none;
         cursor: pointer;
+    }
+    .news-filter,
+    .news-resources .bibtex-toggle {
+        font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+        font-size: 14px;
     }
     .bibtex-toggle:hover,
     .bibtex-toggle:focus-visible {
@@ -378,6 +380,7 @@ If you are interested, please check out more details <a href="https://lisha-chen
         <p><a href="https://arxiv.org/pdf/2611.17484">SURFACE: Preference Distribution Matching on Pareto Fronts via Scalarization Steering</a><br />
         <span class="news-resources">
         <a class="bibtex-toggle" href="files/2026_surface/SURFACE_slides_26.pdf">Slides</a>
+        <a class="bibtex-toggle" href="https://github.com/Liuyuan999/MOO_SURFACE/">Code</a>
         <button type="button" class="bibtex-toggle news-detail-toggle" aria-expanded="false" aria-controls="surface-description" onclick="toggleNewsDetail(this)"><span class="toggle-triangle" aria-hidden="true"></span>TL;DR</button>
         <button type="button" class="bibtex-toggle news-detail-toggle" aria-expanded="false" aria-controls="surface-bibtex" onclick="toggleNewsDetail(this)"><span class="toggle-triangle" aria-hidden="true"></span>BibTeX</button>
         </span></p>
@@ -469,7 +472,7 @@ If you are interested, please check out more details <a href="https://lisha-chen
     <tr data-news-category="papers">
       <th scope="row"><time datetime="2026-09">Sep 2026</time></th>
       <td>
-        <p>Our paper on uniform coverage of the Pareto front is accepted by <b>NeurIPS 2026</b>. Congrats to Liuyuan Jiang and Chentong Huang! We will present this work in Atlanta, GA, this December.<br />
+        <p>Our paper on uniform coverage of the Pareto front is accepted by <b>NeurIPS 2026</b>. Congrats to Liuyuan Jiang and Chentong Huang!<span class="news-travel-detail"> We will present this work in Atlanta, GA, this December.</span><br />
         <a href="https://arxiv.org/pdf/2605.20619">SURF: Steering the Scalarization Weight to Uniformly Traverse the Pareto Front</a><br />
         <span class="news-resources">
         <a class="bibtex-toggle" href="https://liuyuan999.github.io/liuyuan-research-site/papers/surf/">Project</a>

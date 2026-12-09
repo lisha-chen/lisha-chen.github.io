@@ -6,7 +6,7 @@
 <meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <link rel="icon" href="./figures/UR-icon.png">
-<link rel="stylesheet" href="main.css?v=20261209-menu-spacing" type="text/css" />
+<link rel="stylesheet" href="main.css?v=20261209-menu-hover" type="text/css" />
 <link rel="stylesheet" href="list-spacing.css?v=20261009-markers" type="text/css" />
 <link rel="stylesheet" href="scrollbars.css?v=20261011-overflow-arrows" type="text/css" />
 <link rel="stylesheet" href="font-awesome/css/font-awesome.min.css">
@@ -22,6 +22,61 @@ MathJax.Hub.Config({
 </script>
 <!-- End MathJax -->
 <style>
+    #news-heading {
+        border-bottom: none;
+    }
+    .news-filters {
+        display: flex;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1.5px solid #b6b5bc;
+        margin: 0 0 16px;
+        padding-left: 3px;
+    }
+    .news-filter {
+        box-sizing: border-box;
+        margin: 0 0 -1.5px;
+        padding: 8px 22px;
+        border: 1px solid #b6b5bc;
+        border-bottom-width: 1.5px;
+        border-radius: 4px 4px 0 0;
+        background: transparent;
+        color: #7a6993;
+        font: inherit;
+        font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+    .news-filter[aria-pressed="true"] {
+        color: #14003a;
+        font-weight: 600;
+        border-bottom-color: #f5f3f7;
+    }
+    .news-filter:hover {
+        color: #14003a;
+        background-color: #f0ecf1;
+    }
+    .news-filter[aria-pressed="true"]:hover {
+        border-bottom-color: #f0ecf1;
+    }
+    .news-filter:focus-visible {
+        outline: 2px solid #8b7cb0;
+        outline-offset: 2px;
+    }
+    .news-table tr[hidden] {
+        display: none;
+    }
+    #news-list[data-news-view="papers"] .news-travel-detail {
+        display: none;
+    }
+    @media screen and (max-width: 480px) {
+        .news-filter {
+            padding-inline: 10px;
+        }
+    }
     .news-section {
         height: 480px;
         overflow-y: auto;
@@ -260,68 +315,79 @@ If you are interested, please check out more details <a href="https://lisha-chen
 </div>
 
 <h2 id="news-heading">News</h2>
-<div class="news-section" role="region" aria-labelledby="news-heading" tabindex="0">
+<div class="news-filters" role="group" aria-label="Filter news">
+    <button type="button" class="news-filter" data-news-filter="all" aria-pressed="true" aria-controls="news-list">All</button>
+    <button type="button" class="news-filter" data-news-filter="travel" aria-pressed="false" aria-controls="news-list">Travel&amp;talks</button>
+    <button type="button" class="news-filter" data-news-filter="papers" aria-pressed="false" aria-controls="news-list">Papers</button>
+</div>
+<div id="news-list" class="news-section" role="region" aria-labelledby="news-heading" tabindex="0">
 <table class="news-table" aria-labelledby="news-heading">
   <colgroup>
     <col class="news-date-column" />
     <col />
   </colgroup>
   <tbody>
-    <tr>
+    <tr data-news-category="other">
       <th scope="row"><time datetime="2026-12">Dec 2026</time></th>
       <td>
         <p>Grateful to receive support through the <a href="https://help.openai.com/en/articles/20001406-chatgpt-for-academic-researchers">ChatGPT for Academic Researchers</a> program!</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="travel">
       <th scope="row"><time datetime="2026-12">Dec 2026</time></th>
       <td>
-        <p>I will be at <a href="https://neurips.cc/virtual/2026/loc/atlanta/index.html">NeurIPS 2026</a> in Atlanta, GA, starting December 10. Looking forward to connecting!</p>
+        <p>I will be at <a href="https://neurips.cc/virtual/2026/loc/atlanta/index.html">NeurIPS 2026</a> in Atlanta, GA, starting December 10.</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="travel">
       <th scope="row"><time datetime="2026-12">Dec 2026</time></th>
       <td>
         <p>I delivered a tutorial on <a href="https://blog.neurips.cc/2026/09/29/neurips-2026-tutorial-announcement/">Multi-Objective Optimization for Modern Machine Learning</a> at NeurIPS 2026. Many thanks to all contributors!</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2026-11">Nov 2026</time></th>
       <td>
         <p>Our <a href="https://arxiv.org/pdf/2605.20619">SURF</a> paper has been selected for a <b>contributed (oral)</b> talk at the <a href="https://sites.google.com/view/dynafrontneurips26/Program">DynaFront workshop</a> at NeurIPS 2026!</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="other">
       <th scope="row"><time datetime="2026-11">Nov 2026</time></th>
       <td>
         <p>Grateful to receive support from <a href="https://www.hajim.rochester.edu/dsc/research/funding.html">GIDS-AI</a> and an <a href="https://aws.amazon.com/ai/machine-learning/trainium/research/">Amazon Research Award (Build on Trainium)</a>!</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="travel">
       <th scope="row"><time datetime="2026-11">Nov 2026</time></th>
       <td>
-        <p>Happy to give a talk at the UIUC Machine Learning Seminar. Thanks for the invitation and host!</p>
+        <p>I gave a talk at the UIUC Machine Learning Seminar. Thanks to the hosts for the invitation!</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="travel">
       <th scope="row"><time datetime="2026-11">Nov 2026</time></th>
       <td>
-        <p>Happy to attend <a href="https://meetings.informs.org/wordpress/annual/">INFORMS 2026</a> in San Francisco, CA, and connect with researchers!</p>
+        <p>I attended <a href="https://meetings.informs.org/wordpress/annual/">INFORMS 2026</a> in San Francisco, CA.</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="other">
       <th scope="row"><time datetime="2026-10">Oct 2026</time></th>
       <td>
         <p>Congrats to Liuyuan Jiang on receiving the <a href="https://signalprocessingsociety.org/community-involvement/sps-scholarship-program">2026 IEEE Signal Processing Society (SPS) Scholarship</a>!</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="travel">
       <th scope="row"><time datetime="2026-10">Oct 2026</time></th>
       <td>
-        <p>Happy to attend <a href="https://www.asilomarsscconf.org/">Asilomar 2026</a> in Pacific Grove, CA, and meet old and new friends!</p>
+        <p>I attended <a href="https://www.asilomarsscconf.org/">Asilomar 2026</a> in Pacific Grove, CA.</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="travel">
+      <th scope="row"><time datetime="2026-10">Oct 2026</time></th>
+      <td>
+        <p>I gave a talk at the UR ECE Department Seminar.</p>
+      </td>
+    </tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2026-09">Sep 2026</time></th>
       <td>
         <p>Our paper on uniform coverage of the Pareto front is accepted by <b>NeurIPS 2026</b>. Congrats to Liuyuan Jiang and Chentong Huang! We will present this work in Atlanta, GA, this December.<br />
@@ -347,46 +413,46 @@ If you are interested, please check out more details <a href="https://lisha-chen
         </div>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="travel">
       <th scope="row"><time datetime="2026-09">Sep 2026</time></th>
       <td>
-        <p>Happy to give a talk at OSU ECE department seminar on our recent works for preference-guided multi-objective learning. Thanks for the invitation and host!</p>
+        <p>I gave a talk at the OSU ECE department seminar on our recent work on preference-guided multi-objective learning. Thanks to the hosts for the invitation!</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="other">
       <th scope="row"><time datetime="2026-08">Aug 2026</time></th>
       <td>
         <p>Grateful to receive the support from <a href="https://thinkingmachines.ai/news/tinker-research-and-teaching-grants/">Tinker Research Grant</a> and <a href="https://www.rochester.edu/coe/">COE</a>.</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2026-07">Jul 2026</time></th>
       <td>
         <p>One paper accepted by <b>Asilomar 2026</b>. Congrats to Chentong Huang!<br />
         <a href="https://arxiv.org/pdf/2607.15412">Regularity-Aware Stochastic MGDA with Adaptive Per-Iterate Conflict-Avoidant Update</a></p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2026-02">Feb 2026</time></th>
       <td>
         <p>One paper accepted by <b>ICASSP 2026 as oral</b>. Congrats to Liuyuan Jiang! <br />
         <a href="https://ieeexplore.ieee.org/abstract/document/11461970">BIRQ: Bi-level self-labeling random quantization for self-supervised speech recognition</a></p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="other">
       <th scope="row"><time datetime="2025-12">Dec 2025</time></th>
       <td>
         <p>Grateful to receive the support from <a href="https://www.empireai.edu/">Empire AI Beta</a>!</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2025-11">Nov 2025</time></th>
       <td>
         <p>A new preprint on bilevel optimization is out. <br />
         <a href="https://arxiv.org/pdf/2511.16796">Efficient Penalty-Based Bilevel Methods: Improved Analysis, Novel Updates, and Flatness Condition</a></p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2025-09">Sep 2025</time></th>
       <td>
         <p>Two papers accepted by <b>NeurIPS 2025</b>. Congrats to Liuyuan Jiang and AFM Saif! <br />
@@ -394,20 +460,20 @@ If you are interested, please check out more details <a href="https://lisha-chen
         <p><a href="https://arxiv.org/pdf/2508.09228">Objective Soups: Multilingual Multi-Task Modeling for Speech Processing</a></p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2025-05">May 2025</time></th>
       <td>
         <p>Our paper is accepted by <b>ICML 2025 as spotlight</b>. <br />
         <a href="https://openreview.net/pdf?id=PUzNwYmb3l">Efficient First-Order Optimization on the Pareto Set for Multi-Objective Learning under Preference Guidance</a></p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="other">
       <th scope="row"><time datetime="2025-03">Mar 2025</time></th>
       <td>
         <p>I have successfully defended my thesis. Sincere thanks to my committee members for their guidance and support. </p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2024-12">Dec 2024</time></th>
       <td>
         <p>Our paper is accepted by <b>IEEE Transactions on Audio, Speech and Language Processing</b>. <br />
@@ -415,140 +481,140 @@ If you are interested, please check out more details <a href="https://lisha-chen
         Bilevel Joint Unsupervised and Supervised Training for Automatic Speech Recognition</a></p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="other">
       <th scope="row"><time datetime="2024-10">Oct 2024</time></th>
       <td>
         <p>Honored and grateful to receive the IEEE Signal Processing Society (SPS) scholarship.</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2024-09">Sep 2024</time></th>
       <td>
         <p>Our paper is accepted by <b>NeurIPS 2024</b>. <br />
         <a href="https://arxiv.org/pdf/2412.01773">FERERO: A Flexible Framework for Preference-Guided Multi-Objective Learning</a></p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="travel">
       <th scope="row"><time datetime="2024-07">Jul 2024</time></th>
       <td>
-        <p>I co-organize a special session on "Advances in Optimization for Machine Learning and Signal Processing" at <a href="https://2024.ieeesam.org/special-session/#ss6">IEEE SAM 2024 Workshop</a> with Prof. Tianyi Chen and Prof. Kaiyi Ji. </p>
+        <p>I co-organized a special session on "Advances in Optimization for Machine Learning and Signal Processing" at <a href="https://2024.ieeesam.org/special-session/#ss6">IEEE SAM 2024 Workshop</a> with Prof. Tianyi Chen and Prof. Kaiyi Ji.</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2024-06">Jun 2024</time></th>
       <td>
         <p>Our paper is accepted by <b>Interspeech 2024</b>. <br />
             <a href="https://www.isca-archive.org/interspeech_2024/saif24_interspeech.pdf">M2ASR: Multilingual Multi-task Automatic Speech Recognition via Multi-objective Optimization</a></p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2024-05">May 2024</time></th>
       <td>
         <p>Our paper is accepted by <b>JMLR</b>. <br />
             <a href="https://jmlr.org/papers/volume25/23-1287/23-1287.pdf">Three-Way Trade-Off in Multi-Objective Learning: Optimization, Generalization and Conflict-Avoidance </a></p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="travel">
       <th scope="row"><time datetime="2024-04">Apr 2024</time></th>
       <td>
-        <p>Present a tutorial at ICASSP 2024 together with Prof. Tianyi Chen and Dr. Xiaodong Cui. </p>
+        <p>I presented a tutorial at ICASSP 2024 together with Prof. Tianyi Chen and Dr. Xiaodong Cui.</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="travel">
       <th scope="row"><time datetime="2024-02">Feb 2024</time></th>
       <td>
-        <p>Present a tutorial at AAAI 2024 together with Prof. Tianyi Chen and Prof. Zhuoran Yang. </p>
+        <p>I presented a tutorial at AAAI 2024 together with Prof. Tianyi Chen and Prof. Zhuoran Yang.</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="travel">
       <th scope="row"><time datetime="2024-02">Feb 2024</time></th>
       <td>
-        <p>Happy to give a talk at the University of Rochester ECE department seminar. </p>
+        <p>I gave a talk at the University of Rochester ECE department seminar.</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2023-12">Dec 2023</time></th>
       <td>
         <p>Our paper is accepted by <b>ICASSP 2024</b>.<br />
         Variance Reduction Can Improve Trade-off in Multi-Objective Learning </p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2023-12">Dec 2023</time></th>
       <td>
         <p>Our <a href="https://arxiv.org/pdf/2305.20057.pdf">MoDo (NeurIPS23)</a> paper is accepted by <a href="https://cpal.cc/spotlight_track/">CPAL Spotlight Track</a>. </p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="other">
       <th scope="row"><time datetime="2023-11">Nov 2023</time></th>
       <td>
         <p>Honored to receive the <a href="https://signalprocessingsociety.org/newsletter/2023/11/congratulations-inaugural-sps-scholarship-recipients">IEEE Signal Processing Society (SPS) scholarship</a>.</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="other">
       <th scope="row"><time datetime="2023-10">Oct 2023</time></th>
       <td>
         <p>Honored to receive the Rensselaer's Founders Award of Excellence.</p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="travel papers">
       <th scope="row"><time datetime="2023-09">Sep 2023</time></th>
       <td>
         <p>Our paper is accepted by <b>NeurIPS 2023</b>. Check out the preprint:<br />
-        <a href="https://arxiv.org/pdf/2305.20057.pdf">Three-Way Trade-Off in Multi-Objective Learning: Optimization, Generalization and Conflict-Avoidance </a><br />
-          Happy to present this work at: <br />
+        <a href="https://arxiv.org/pdf/2305.20057.pdf">Three-Way Trade-Off in Multi-Objective Learning: Optimization, Generalization and Conflict-Avoidance </a><span class="news-travel-detail"><br />
+          I presented this work at: <br />
           - <a href="https://www.simonsfoundation.org/event/mathematical-and-scientific-foundations-of-deep-learning-annual-meeting-2023/">
           MoDL Meeting</a>, New York City, NY &nbsp;&nbsp;&nbsp;
           - <a href="https://www.cs.rochester.edu/u/shossei2/eagl2023website/index.html#about">EaGL Workshop</a>, Rochester, NY<br />
           - <a href="https://www.asilomarsscconf.org/">
           Asilomar</a>, Pacific Grove, CA &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
           - <a href="https://nips.cc/Conferences/2023/Dates">
-          NeurIPS</a>, New Orleans, LA<br />
+          NeurIPS</a>, New Orleans, LA<br /></span>
         </p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2023-02">Feb 2023</time></th>
       <td>
         <p>Our paper is accepted by <b>ICASSP 2023</b><br />
         <a href="https://ieeexplore.ieee.org/abstract/document/10097096">A Nested Ensemble Method to Bilevel Machine Learning </a></p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="other">
       <th scope="row"><time datetime="2023-02">Feb 2023</time></th>
       <td>
         <p>Honored to be selected as Top Reviewer for AISTATS 2023. </p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2023-01">Jan 2023</time></th>
       <td>
         <p>Our monograph with Prof. Osvaldo Simeone's group is published in <a href="https://www.nowpublishers.com/article/Details/SIG-115"><b>Foundations and Trends in Signal Processing</b></a><br />
         <a href="https://arxiv.org/pdf/2210.02515.pdf">Learning with Limited Samples -- Meta-Learning and Applications to Communication Systems </a></p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2022-09">Sep 2022</time></th>
       <td>
         <p>Our paper is accepted by <b>NeurIPS 2022</b><br />
         <a href="https://arxiv.org/pdf/2206.13482.pdf">Understanding Benign Overfitting in Gradient-Based Meta Learning </a></p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2022-05">May 2022</time></th>
       <td>
         <p>Our paper is accepted by <b>ICML 2022</b><br />
         <a href="https://arxiv.org/pdf/2206.03996.pdf">Sharp-MAML: Sharpness-Aware Model-Agnostic Meta Learning </a></p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="papers">
       <th scope="row"><time datetime="2022-01">Jan 2022</time></th>
       <td>
         <p>Our paper is accepted by <b>AISTATS 2022</b><br />
         <a href="https://arxiv.org/pdf/2203.03059.pdf">Is Bayesian Model-Agnostic Meta Learning Better than Model-Agnostic Meta Learning, Provably? </a></p>
       </td>
     </tr>
-    <tr>
+    <tr data-news-category="other">
       <th scope="row"><time datetime="2021-12">Dec 2021</time></th>
       <td>
         <p>Honored to receive the inaugural <a href="https://ecse.rpi.edu/news/ecse-graduate-students-receive-soes-belsky-award-computational-sciences-and-engineering">
@@ -560,6 +626,27 @@ If you are interested, please check out more details <a href="https://lisha-chen
 </div>
 
     <script>
+        (function () {
+            var filters = document.querySelectorAll('.news-filter');
+            var newsList = document.getElementById('news-list');
+            var rows = newsList.querySelectorAll('.news-table tbody tr');
+
+            filters.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    var category = button.getAttribute('data-news-filter');
+                    newsList.setAttribute('data-news-view', category);
+                    filters.forEach(function (filter) {
+                        filter.setAttribute('aria-pressed', String(filter === button));
+                    });
+                    rows.forEach(function (row) {
+                        var categories = (row.getAttribute('data-news-category') || '').split(/\s+/);
+                        row.hidden = category !== 'all' && !categories.includes(category);
+                    });
+                    newsList.scrollTop = 0;
+                });
+            });
+        }());
+
         function toggleNewsDetail(button) {
             var entry = document.getElementById(button.getAttribute('aria-controls'));
             entry.hidden = !entry.hidden;

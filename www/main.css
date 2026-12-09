@@ -206,8 +206,10 @@ a:hover, a:hover > tt{
 	font-weight: 600;
 	font-size: 18px;
 }
-#layout-menu a:hover {
+#layout-menu a:hover,
+#layout-menu a:focus-visible {
 	color: #14003a;
+	border-bottom-color: gray;
 	text-decoration: none;
 }
 

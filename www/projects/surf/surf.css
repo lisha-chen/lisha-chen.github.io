@@ -1,0 +1,281 @@
+/* Site theme. assets/surf.css contains the original figure and widget layouts. */
+:root {
+  --ink: #14003a;
+  --muted: #62596e;
+  --line: #d8d4df;
+  --blue: #0366d6;
+  --paper: #f5f3f7;
+  --rule: #b6b5bc;
+  --content: 1024px;
+  --header: 70px;
+  font: 16px/1.5 "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  background: var(--paper);
+  color: #19171d;
+  scroll-padding-top: calc(var(--header) + var(--sections-height, 45px) + 12px);
+  scroll-padding-bottom: calc(var(--footer-height, 42px) + 12px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--blue); text-decoration: none; }
+a:hover, a:focus-visible {
+  color: var(--ink);
+  text-decoration: underline solid gray 1px;
+  text-underline-offset: max(5px, .25em);
+}
+:focus-visible { outline: 2px solid #7a6993; outline-offset: 4px; }
+button, input, select { font: inherit; }
+button, select, input[type="range"], input[type="checkbox"] { cursor: pointer; }
+.skip { position: fixed; top: -100px; left: 12px; z-index: 10; background: white; padding: 8px; }
+.skip:focus { top: 12px; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--header);
+  padding: 0 20px;
+  background: var(--ink);
+}
+.site-name { justify-self: start; font-size: 28px; }
+.site-header a { color: var(--paper); }
+.university-logo { width: 200px; max-height: 44px; object-fit: contain; }
+.home-icon { display: grid; justify-self: end; margin-right: 10px; }
+.home-icon img { grid-area: 1 / 1; }
+.home-icon .smile, .home-icon:is(:hover, :focus-visible) img:first-child { opacity: 0; }
+.home-icon:is(:hover, :focus-visible) .smile { opacity: 1; }
+
+.surf-page, .site-footer {
+  width: min(var(--content), 100% - 64px);
+  margin: auto;
+}
+.surf-page { padding-bottom: 20px; }
+.surf-hero { margin: 32px auto 26px; text-align: center; }
+.venue { color: #70598a; font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+.surf-hero h1 {
+  max-width: 860px;
+  margin: 0 auto 16px;
+  color: var(--ink);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+.surf-hero .authors { margin-bottom: 2px; font-size: 17px; }
+.surf-affiliation { font-size: 16px; }
+.surf-hero .actions, .sections {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.surf-hero .actions { margin-top: 18px; gap: 8px 12px; }
+.button, .surf-copy .lab button, .surf-copy .motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  color: var(--ink);
+  padding: 1px 6px;
+  font: 400 14px/1.5 "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  text-decoration: none;
+}
+.button:is(:hover, :focus-visible),
+.surf-copy .lab button:is(:hover, :focus-visible),
+.surf-copy .motion-toggle:is(:hover, :focus-visible) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+  text-decoration: none;
+}
+.sections {
+  position: sticky;
+  top: var(--header);
+  z-index: 4;
+  background: var(--paper);
+  border-block: 1px solid var(--rule);
+  gap: 4px 26px;
+  padding: 10px 0;
+}
+.sections a { color: #6d5986; font-weight: 600; font-size: 15px; }
+.sections a:is(:hover, :focus-visible) { color: var(--ink); }
+.surf-copy [id] { scroll-margin-top: 0; }
+
+.surf-copy .surf-section, .surf-copy .surf-section:first-child {
+  padding: 24px 0 0;
+  border-top: 0;
+}
+.surf-copy h2, .surf-copy h3 {
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
+.surf-copy h2 {
+  font-size: 24px;
+  margin: 0 0 16px;
+  padding-bottom: .2em;
+  border-bottom: 1.5px solid var(--rule);
+}
+.surf-copy h3 { font-size: 20px; margin: 26px 0 12px; }
+.surf-copy p, .surf-copy li { font-size: 16px; line-height: 1.5; }
+.surf-copy ul, .surf-copy ol { padding-left: 20px; }
+.surf-copy li::marker { color: var(--ink); }
+.surf-section > :is(p, ul, ol) { margin: 14px 0; }
+.surf-section > ul { list-style: none; padding-left: 3px; }
+.surf-section > ul > li { position: relative; padding-left: 16px; }
+.surf-section > ul > li::before {
+  content: "";
+  position: absolute;
+  top: .6em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+}
+.surf-copy .surf-takeaway {
+  margin: 18px 0;
+  border: 0;
+  border-left: 3px solid #7a6993;
+  border-radius: 0;
+  background: #eeeaf3;
+  padding: 14px 20px;
+  color: #241936;
+}
+.surf-copy .surf-takeaway p { line-height: 1.5; }
+.surf-copy .surf-takeaway .takeaway-label { color: #645177; letter-spacing: .06em; }
+.surf-copy .takeaway-main .takeaway-label { display: none; }
+.surf-copy .surf-takeaway strong { color: var(--ink); }
+.surf-copy .takeaway-main strong { font-size: 18px; margin-bottom: 4px; }
+
+/* Each illustration has a different built-in text scale. Size the linked
+   figure relative to the article font, leaving the dense six-panel plots full width. */
+.surf-copy .surf-figure-link {
+  max-width: var(--figure-width, 100%);
+  margin-inline: auto;
+}
+.surf-figure-link[href$="/moo-coverage-comparison.png"] { --figure-width: 38rem; }
+.surf-figure-link[href$="/parameter_space.png"] { --figure-width: 24rem; }
+.surf-figure-link[href$="/scalarization-training-flow.png"] { --figure-width: 40rem; }
+.surf-figure-link[href$="/weight-dial-components.png"] { --figure-width: 39rem; }
+.surf-figure-link[href$="/surf-algorithm-overview.png"] { --figure-width: 46rem; }
+.surf-figure-link[href$="/error_conv.svg"] { --figure-width: 22rem; }
+.surf-figure-link[href$="/DST_PF.svg"] { --figure-width: 26rem; }
+.surf-figure-link[href$="/llm-quality-faithfulness-front.svg"] { --figure-width: 50rem; }
+.surf-copy .paired-figure-link[href$="/preferences-weight-front.png"] { max-width: 24rem; }
+.surf-copy .weight-speed-tag { font-size: min(1rem, 4.2vw); }
+
+.surf-copy .lab, .surf-copy .surf-talk, .surf-copy details,
+.surf-copy .math-block, .surf-copy .surf-algorithm-card, .surf-copy pre {
+  background: #fff;
+  border-color: var(--line);
+  border-radius: 6px;
+  box-shadow: none;
+}
+.surf-copy .lab { background: #fdfcfe; }
+.surf-copy .lab .eyebrow { color: #70598a; font-weight: 600; }
+.surf-copy .lab-top h3, .surf-copy .talk-heading h3 { font-size: 20px; color: var(--ink); }
+.surf-copy .talk-heading { background: #eeebf2; }
+.surf-copy .talk-heading .talk-meta, .surf-copy .talk-links p { color: var(--muted); }
+.surf-copy .talk-heading .button { font-size: 14px; }
+
+/* Algorithm 1: keep the same base size for prose and math, preserving KaTeX scripts. */
+#surf-algorithm-steps :is(h3, h4, p, .katex) { font-size: 1rem; }
+#surf-algorithm-steps :is(h3, h4, p) { line-height: 1.5; }
+#surf-algorithm-steps .algorithm-label { letter-spacing: normal; }
+#surf-algorithm-steps :is(.algorithm-card-head, .algorithm-card-foot) {
+  background: color-mix(in srgb, var(--ink) 8%, white);
+  color: var(--ink);
+}
+#surf-algorithm-steps .algorithm-card-head { border-bottom: 1px solid var(--line); }
+#surf-algorithm-steps :is(.algorithm-card-head, .algorithm-card-foot) :is(h3, p) { color: inherit; }
+#surf-algorithm-steps .algorithm-label a { color: var(--blue); }
+#surf-algorithm-steps .algorithm-label a:is(:hover, :focus-visible) { color: var(--ink); }
+#surf-algorithm-steps .algorithm-step {
+  background: color-mix(in srgb, var(--step-text) 6%, white);
+  border-left-color: color-mix(in srgb, var(--step-text) 55%, white);
+  border-bottom-color: var(--line);
+}
+#surf-algorithm-steps .math-block {
+  background: white;
+  border-color: color-mix(in srgb, var(--step-text) 18%, white);
+}
+
+.surf-copy .coverage-methods { min-width: 0; }
+.surf-copy .coverage-methods label:has(input:checked) { border-color: #7a6993; background: #f0ecf4; }
+.surf-copy .lab input { accent-color: #56377b; }
+.surf-copy .lab button[aria-pressed="true"]:not(:hover, :focus-visible) {
+  background: #efe9f5;
+  border-color: #7a6993;
+}
+.surf-copy .table-hint { color: var(--muted); font-size: 14px; }
+.surf-copy .research-table td { text-align: center; }
+.bibtex-block {
+  padding: 8px 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+}
+.bibtex-tools {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: baseline;
+  gap: 10px;
+}
+.bibtex-block pre {
+  margin: 4px 0 0;
+  padding: 0 4px;
+  border: 0;
+}
+.site-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.site-footer a { color: #674f84; }
+.site-footer a:is(:hover, :focus-visible) { color: var(--ink); }
+
+@media (max-width: 700px) {
+  .site-header { padding: 0 16px; }
+  .home-icon { margin-right: 0; }
+  .site-name { font-size: 21px; }
+  .university-logo { width: 160px; }
+  .surf-page, .site-footer { width: calc(100% - 32px); }
+  .surf-hero { margin: 22px auto; }
+  .surf-hero h1 { font-size: 26px; }
+  .surf-hero .authors { font-size: 16px; }
+  .sections { gap: 6px 16px; }
+  .site-footer { font-size: 13px; justify-content: center; text-align: center; }
+  .surf-copy h2 { font-size: 22px; }
+  .surf-copy .lab { padding: 14px; }
+  .surf-copy .lab button, .button, .surf-copy .motion-toggle { padding: 4px 8px; }
+  .surf-copy .application-result .result-values { flex-wrap: wrap; font-size: 26px; }
+  .surf-copy .coverage-result-row { gap: 6px; padding-inline: 0; }
+}
+@media (max-width: 460px) {
+  .site-header { grid-template-columns: 1fr auto; }
+  .university-logo { display: none; }
+  .surf-hero .actions { display: grid; grid-template-columns: repeat(3, 76px); }
+  .surf-copy .dial-controls { flex-direction: column; gap: 4px; }
+  .surf-copy .dial-input { width: 100%; }
+}
+@media print {
+  .site-header, .sections, .site-footer, .surf-hero .actions, .surf-copy .surf-talk, [data-copy] { display: none; }
+  :root { background: white; }
+  .surf-page { width: 100%; }
+}

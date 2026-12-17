@@ -10,6 +10,7 @@ function trackBarHeight(selector, property) {
   update();
   new ResizeObserver(update).observe(bar);
 }
+trackBarHeight('.actions', '--actions-height');
 trackBarHeight('.sections', '--sections-height');
 trackBarHeight('.site-footer', '--footer-height');
 

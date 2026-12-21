@@ -1,0 +1,480 @@
+/* The opening contribution summary uses compact, readable bullets. */
+.bigap-takeaway ul { margin: 0; padding-left: 1.25em; }
+.bigap-takeaway li + li { margin-top: 10px; }
+.bigap-takeaway li::marker { color: var(--teal); }
+
+.bigap-project .bigap-details {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin: 22px 0;
+  padding: 14px 18px;
+}
+.bigap-details summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.bigap-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 3.4rem;
+  align-items: center;
+  gap: 10px 16px;
+  max-width: 28rem;
+  margin-bottom: 1.25rem;
+}
+.bigap-controls[hidden] { display: none; }
+.bigap-demo .bigap-controls input[type="range"] { width: 100%; }
+.bigap-lengths, .bigap-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 1.25rem 0;
+}
+.bigap-lengths > div, .bigap-stats > div {
+  padding: .8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+}
+.bigap-lengths > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.bigap-lengths .minimum {
+  background: #e8f5f1;
+  border-color: #278477;
+}
+.bigap-lengths strong, .bigap-stats strong {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.bigap-lengths small {
+  display: block;
+  color: var(--muted);
+}
+.bigap-stats strong {
+  font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+  color: #14685d;
+}
+.bigap-stats span {
+  display: block;
+  font-size: .9rem;
+  color: var(--muted);
+}
+@media (max-width: 470px) {
+  .bigap-stats { grid-template-columns: 1fr; }
+  .bigap-lengths > div { padding: .5rem; }
+  .bigap-lengths { gap: .35rem; }
+}
+
+.bigap-boundary {
+  margin: 24px 0 34px;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #f7f9fc;
+}
+.bigap-boundary figcaption p { margin: 0 0 18px; }
+.bigap-boundary-controls, .bigap-boundary-plots {
+  display: grid;
+  gap: 12px;
+}
+.bigap-boundary-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bigap-boundary-controls > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 5px;
+  row-gap: 4px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+}
+.bigap-boundary-controls label { font-weight: 650; }
+.bigap-boundary-controls output { font-variant-numeric: tabular-nums; }
+.bigap-boundary-controls input {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.bigap-boundary-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+.bigap-boundary-actions label { font-size: .9rem; }
+.bigap-boundary-actions input { accent-color: var(--teal); }
+.bigap-boundary-actions .button { padding: 7px 12px; }
+.bigap-boundary-plots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bigap-boundary-plots > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+.bigap-boundary-plots h4 { font-size: 1rem; margin: 0 0 7px; }
+.bigap-boundary-plots canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.35;
+  margin-top: auto;
+}
+.bigap-boundary .bigap-boundary-plots p {
+  margin: 8px 0 0;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.bigap-boundary-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  padding: 0;
+  list-style: none;
+  margin: 14px 0;
+}
+.bigap-boundary .bigap-boundary-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.bigap-boundary-legend span { display: inline-block; flex: none; width: 9px; height: 9px; }
+.bigap-boundary-legend .die-zero { border-radius: 50%; background: #2853a3; }
+.bigap-boundary-legend .die-one { transform: rotate(45deg); background: #087468; }
+.bigap-boundary-legend .cut-edge { width: 15px; height: 2px; background: #a9531f; }
+.bigap-boundary-legend .assignment-ring { border: 1.5px solid #784b26; border-radius: 50%; }
+.bigap-boundary .bigap-boundary-status {
+  padding: 10px 12px;
+  background: #e4f2ee;
+  border-left: 3px solid #087468;
+  font-size: .95rem;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+.bigap-boundary .note { margin: 10px 0 0; }
+@media (max-width: 550px) {
+  .bigap-boundary-plots { grid-template-columns: 1fr; }
+}
+
+.bigap-hero-deck { margin: 11px 0 0; }
+.bigap-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.bigap-eda-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 4px;
+}
+.bigap-eda-cards > div {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f6f9fc;
+}
+.bigap-eda-cards h3 { margin: 0 0 8px; font-size: 18px; }
+.bigap-eda-cards p { margin: 0; }
+.bigap-project .bigap-boundary .bigap-details { margin-bottom: 0; }
+.bigap-project .bigap-algorithm-steps { padding-inline-start: 1.5em; }
+.bigap-project .bigap-algorithm-steps li { margin-bottom: .6em; padding-inline-start: .25em; }
+.bigap-gbar { text-decoration: overline; }
+.bigap-theory {
+  padding: clamp(14px, 2.8vw, 24px);
+  margin: 24px 0;
+  background: #f1f7f6;
+  border: 1px solid #d0e4df;
+  border-radius: 8px;
+}
+.bigap-project .bigap-theory-target { margin: 0 0 14px; }
+.bigap-theory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.bigap-theory-grid > div {
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #d0e4df;
+  border-radius: 6px;
+}
+.bigap-theory-grid h4 { margin: 0 0 5px; }
+.bigap-project .bigap-theory-grid p { margin: 0; font-size: 15px; line-height: 1.62; }
+.bigap-project .bigap-theory-grid .bigap-rate { color: #14685d; margin: 4px 0 8px; }
+.bigap-rate strong { font-size: 1.35rem; }
+.bigap-project .bigap-rate-scope { margin: 14px 0 0; font-size: 14px; line-height: 1.55; }
+.bigap-project [id="convergence"],
+.bigap-project [id="interactive"],
+.bigap-project [id="gate-sizing-demo"],
+.bigap-project [id="eda-fit"] { scroll-margin-top: 20px; }
+@media (max-width: 620px) {
+  .bigap-eda-cards, .bigap-theory-grid { grid-template-columns: 1fr; }
+}
+
+.bigap-sizing {
+  margin: 20px 0 10px;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #f7f9fc;
+}
+.bigap-sizing figcaption p { margin: 0 0 14px; }
+.bigap-sizing-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  max-width: 34rem;
+  margin: 0 0 16px;
+}
+.bigap-sizing-controls label { font-weight: 650; }
+.bigap-sizing-controls label span { font-weight: normal; }
+.bigap-sizing-controls output { font-variant-numeric: tabular-nums; }
+.bigap-sizing-controls input {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.bigap-sizing-presets {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bigap-sizing-presets .button { padding: 5px 9px; }
+.bigap-sizing-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.bigap-sizing-panels > div {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+}
+.bigap-sizing-panels h4 { margin: 0 0 8px; }
+.bigap-sizing-panels canvas { width: 100%; height: 208px; display: block; margin-top: auto; }
+.bigap-sizing-placement { position: relative; margin-top: auto; }
+.bigap-sizing-handle {
+  position: absolute;
+  width: 52px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 4px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.bigap-sizing-handle:hover,
+.bigap-sizing-handle[data-dragging] { outline: 2px solid #617286; }
+.bigap-sizing-handle[data-dragging] { cursor: grabbing; }
+.bigap-sizing .bigap-sizing-panels p {
+  margin: 8px 0 0;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.bigap-sizing .bigap-sizing-result {
+  border-left: 3px solid var(--sizing-choice, var(--blue));
+  background: white;
+  padding: 10px 12px;
+  margin: 12px 0;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+.bigap-sizing .bigap-details { margin-bottom: 0; }
+@media (max-width: 550px) {
+  .bigap-sizing-panels { grid-template-columns: 1fr; }
+}
+
+.bigap-smoothing {
+  margin: 26px 0 16px;
+  padding: clamp(14px, 3vw, 24px);
+  background: #f7f9fc;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.bigap-smoothing figcaption p { margin: 0 0 14px; }
+.bigap-smoothing-controls, .bigap-smoothing-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.bigap-smoothing-controls {
+  position: sticky;
+  top: 8px;
+  z-index: 2;
+  padding: 8px 0;
+  background: #f7f9fc;
+  margin-bottom: 7px;
+}
+.bigap-smoothing-controls > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 10px;
+  padding: 9px 12px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.bigap-smoothing-controls label { font-weight: 650; }
+.bigap-smoothing-controls output { font-variant-numeric: tabular-nums; }
+.bigap-smoothing-controls input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--blue); }
+.bigap-smoothing-panels > div {
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.bigap-smoothing-panels h4 { margin: 0 0 8px; }
+.bigap-smoothing-panels canvas { width: 100%; height: 236px; display: block; }
+.bigap-project .bigap-smoothing-panels p,
+.bigap-project .bigap-smoothing-legend li {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.bigap-smoothing-panels p { margin: 8px 0 0; }
+.bigap-smoothing-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 0; padding: 0; }
+.bigap-smoothing-legend li { display: flex; align-items: center; gap: 2px; white-space: nowrap; }
+.bigap-smoothing-legend li > span:first-child { display: inline-block; width: 17px; margin-right: 5px; }
+.bigap-smoothing-legend .raw { border-top: 2px dashed #617286; }
+.bigap-smoothing-legend .smooth { border-top: 3px solid #087468; }
+.bigap-smoothing-legend li > span.minimum-mark { border: 2px solid #087468; border-radius: 50%; width: 10px; height: 10px; }
+.bigap-smoothing-readings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 0 0;
+  text-align: center;
+}
+.bigap-smoothing-readings > div { min-width: 0; padding: 10px; background: #eef4f8; border-radius: 5px; }
+.bigap-smoothing-readings > div > span { font-size: 13px; color: var(--muted); display: block; }
+.bigap-smoothing-readings strong { display: block; margin-top: 3px; font-size: 19px; color: #14685d; font-variant-numeric: tabular-nums; }
+.bigap-project .bigap-smoothing-status { background: #f0ebf7; border-left: 3px solid #69457f; padding: 10px 12px; margin: 12px 0; font-size: 15px; }
+.bigap-smoothing .bigap-details { margin-bottom: 0; }
+.bigap-project #smoothing-demo { scroll-margin-top: 20px; }
+@media (max-width: 620px) {
+  .bigap-smoothing-panels { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) {
+  .bigap-smoothing-controls, .bigap-smoothing-readings { grid-template-columns: 1fr; }
+  .bigap-project #smoothing-gradient { scroll-margin-top: 160px; }
+}
+
+.bigap-gradient-panel {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+.bigap-gradient-panel h4 { margin: 0 0 8px; }
+.bigap-gradient-panel canvas { width: 100%; height: 236px; display: block; }
+.bigap-smoothing-legend .gradient-second { border-top: 3px solid #354ac6; }
+.bigap-project .bigap-gradient-panel p { font-size: 14px; line-height: 1.6; margin: 8px 0 12px; }
+.bigap-project .bigap-gradient-feedback {
+  padding: 10px 12px;
+  background: #eef4f8;
+  border-left: 3px solid #354ac6;
+  margin: 12px 0 0;
+}
+.bigap-gradient-panel .gradient-math { display: inline-block; }
+.bigap-project #smoothing-gradient { scroll-margin-top: 100px; }
+
+.bigap-chip-flow {
+  margin: 24px 0;
+  padding: clamp(14px, 3vw, 22px);
+  background: #f7f9fc;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.bigap-chip-flow figcaption { color: var(--ink); font-weight: 650; margin-bottom: 14px; font-size: 17px; }
+.bigap-flow-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  counter-reset: stage;
+  margin: 0;
+  padding: 0;
+}
+.bigap-flow-stages > li {
+  counter-increment: stage;
+  position: relative;
+  min-width: 0;
+  padding: 12px 13px 12px 38px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 5px;
+}
+.bigap-flow-stages > li::before {
+  content: counter(stage);
+  position: absolute;
+  left: 11px;
+  top: 12px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e9eef5;
+  color: #344258;
+  line-height: 1;
+  font-size: 11px;
+  font-weight: 700;
+}
+.bigap-flow-stages > li.bigap-flow-focus { border-color: #afd5c9; background: #edf7f3; }
+.bigap-flow-stages > li.bigap-flow-focus::before { background: #087468; color: white; }
+.bigap-project .bigap-flow-stages h4 { margin: 0 0 7px; font-size: 15px; line-height: 1.35; }
+.bigap-project .bigap-flow-stages p { margin: 0; font-size: 13px; line-height: 1.55; }
+.bigap-flow-stages a { display: inline-block; margin: 9px 0 0; font-size: 12px; line-height: 1.5; font-weight: 600; color: #14685d; }
+.bigap-project .bigap-flow-caption { margin: 12px 0 0; font-size: 13px; line-height: 1.5; }
+.bigap-flow-bilevel {
+  display: grid;
+  gap: 8px;
+  background: #f7f9fc;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 20px 0;
+  padding: 16px;
+}
+.bigap-flow-bilevel > div:not(.bigap-flow-relation) {
+  border: 1px solid #c9d5e7;
+  background: #fff;
+  border-radius: 5px;
+  padding: 14px 16px;
+}
+.bigap-flow-bilevel > div:last-child { background: #edf7f3; border-color: #afd5c9; }
+.bigap-flow-bilevel h4 { margin: 0 0 5px; }
+.bigap-project .bigap-flow-bilevel p { margin: 0; font-size: 15px; line-height: 1.55; }
+.bigap-flow-relation {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  color: #14685d;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+@media (max-width: 650px) {
+  .bigap-flow-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 430px) {
+  .bigap-flow-stages { grid-template-columns: 1fr; }
+  .bigap-flow-relation { gap: 14px; flex-wrap: wrap; }
+}

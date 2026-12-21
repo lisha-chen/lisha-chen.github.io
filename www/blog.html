@@ -27,6 +27,11 @@
     background: white;
     border-radius: 6px;
 }
+.blog-post + .blog-post {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #d8d4df;
+}
 .blog-post-title {
     font-size: clamp(16px, 2.5vw, 20px);
     font-weight: 500;
@@ -34,11 +39,13 @@
 }
 .blog-post-meta {
     display: block;
+    text-wrap: balance;
     margin-top: 6px;
     font-size: 14px;
     line-height: 1.5;
     color: #62596e;
 }
+.blog-post-meta span { white-space: nowrap; }
 .blog-post:hover, .blog-post:focus-visible {
     color: #14003a;
     border-bottom: none;
@@ -89,6 +96,13 @@
 <div id="toptitle">
 <h1>Blog</h1>
 </div>
+<a class="blog-post" href="projects/bigap/index.html">
+  <img src="projects/bigap/assets/blog-thumbnail.png" width="720" height="285" alt="" />
+  <span>
+    <span class="blog-post-title">BiGAP: Bilevel Optimization with Discrete Submodular Lower Levels</span>
+    <span class="blog-post-meta"><span>Liuyuan Jiang*</span>, <span>Daiyuan Li*</span>, <span>Chen-Chia Chang</span>, <span>Wan-Hsuan Lin</span>, <span>Lisha Chen</span><br />ICLR 2027 &middot; * Equal contribution</span>
+  </span>
+</a>
 <a class="blog-post" href="projects/surf/index.html">
   <img src="projects/surf/assets/blog-thumbnail.png" width="1122" height="430" alt="" />
   <span>

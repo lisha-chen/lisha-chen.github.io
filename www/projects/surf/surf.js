@@ -3,17 +3,6 @@
 (() => {
 'use strict';
 
-// Keep anchors and keyboard focus clear of both bars, including when links wrap.
-function trackBarHeight(selector, property) {
-  const bar = document.querySelector(selector);
-  const update = () => document.documentElement.style.setProperty(property, bar.offsetHeight + 'px');
-  update();
-  new ResizeObserver(update).observe(bar);
-}
-trackBarHeight('.actions', '--actions-height');
-trackBarHeight('.sections', '--sections-height');
-trackBarHeight('.site-footer', '--footer-height');
-
 const scalar = (() => {
 // Appendix F.1 quadratics, evaluated in the paper's raw objective coordinates.
 const resolution=2048;
@@ -123,9 +112,9 @@ const blue='#2456b0',teal='#087e83',gold='#cf8524',purple='#8252aa',ink='#183451
 function el(tag,attrs={},label){const e=document.createElementNS(SVG_NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(attrs['font-size'])e.style.fontSize=attrs['font-size']+'px';if(label!==undefined)e.textContent=label;return e;}
 function add(root,tag,attrs,label){const e=el(tag,attrs,label);root.append(e);return e;}
 function line(root,x1,y1,x2,y2,color=grid,dash){return add(root,'line',{x1,y1,x2,y2,stroke:color,...(dash?{'stroke-dasharray':dash}:{})});}
-function plot(root,{W=440,H=260,xmax=1,ymax=1,xlabel='w',ylabel='',xticks=[0,.5,1],yticks=[0,.5,1],square=false,compact=false}={}){
+function plot(root,{W=440,H=260,xmax=1,ymax=1,xlabel='w',ylabel='',xticks=[0,.5,1],yticks=[0,.5,1],square=false,compact=false,top=30}={}){
  const narrow=window.matchMedia('(max-width: 620px)').matches;
- const left=compact?50:narrow?64:55,right=22,top=30,bottom=compact?52:narrow?54:47,tickFont=compact?19:narrow?18:14,labelFont=compact?19:narrow?19:15;
+ const left=compact?50:narrow?64:55,right=22,bottom=compact?52:narrow?54:47,tickFont=compact?19:narrow?18:14,labelFont=compact?19:narrow?19:15;
  if(square){W=compact?320:narrow?360:W;H=top+(W-left-right)*ymax/xmax+bottom;}
  root.setAttribute('viewBox',`0 0 ${W} ${H}`);root.replaceChildren();
  const x=v=>left+(W-left-right)*v/xmax,y=v=>H-bottom-(H-bottom-top)*v/ymax;
@@ -134,7 +123,7 @@ function plot(root,{W=440,H=260,xmax=1,ymax=1,xlabel='w',ylabel='',xticks=[0,.5,
  for(const tick of xticks){line(root,x(tick),H-bottom,x(tick),H-bottom+5,muted);add(root,'text',{x:x(tick),y:H-bottom+23,'text-anchor':'middle',fill:muted,'font-size':tickFont},String(tick));}
  line(root,left,top,left,H-bottom,ink);line(root,left,H-bottom,W-right,H-bottom,ink);
  add(root,'text',{x:W-right,y:H-7,'text-anchor':'end',fill:ink,'font-size':labelFont},xlabel);
- add(root,'text',{x:left,y:18,fill:ink,'font-size':labelFont},ylabel);return {x,y,left,right,top,bottom,W,H};
+ add(root,'text',{x:left,y:top*.6,fill:ink,'font-size':labelFont},ylabel);return {x,y,left,right,top,bottom,W,H};
 }
 function path(root,pts,p,color=blue,width=3,dash){return add(root,'path',{d:pts.map((a,i)=>(i?'L':'M')+p.x(a[0]).toFixed(2)+','+p.y(a[1]).toFixed(2)).join(' '),fill:'none',stroke:color,'stroke-width':width,'stroke-linejoin':'round',...(dash?{'stroke-dasharray':dash}:{})});}
 const curve=Array.from({length:241},(_,i)=>objectives(i/240));
@@ -149,7 +138,7 @@ const fmt=v=>v.toFixed(3),sci=v=>v<1e-12?'0':v.toExponential(2);
  const update=()=>{
    const p=+gear.value,N=+segments.value,r=Math.sqrt(p),record=baselines.find(c=>c.p===p&&c.N===N);
    const points={uniform:Array.from({length:N+1},(_,n)=>{const w=n/N;return r*w/(1+(r-1)*w);}),surf:Array.from({length:N+1},(_,n)=>inverse(n/N)),...Object.fromEntries(Object.entries(record.methods).map(([key,value])=>[key,value.x]))};
-   const chosen=[...lab.querySelectorAll('.coverage-methods input:checked')].map(e=>e.value),root=lab.querySelector('[data-coverage-plot]'),axes=plot(root,{square:true,xticks:[0,.25,.5,.75,1],yticks:[0,.25,.5,.75,1],xlabel:'First evaluation objective',ylabel:'Second evaluation objective'});
+   const chosen=[...lab.querySelectorAll('.coverage-methods input:checked')].map(e=>e.value),root=lab.querySelector('[data-coverage-plot]'),axes=plot(root,{compact:true,square:true,top:42,xticks:[0,.25,.5,.75,1],yticks:[0,.25,.5,.75,1],xlabel:'First evaluation objective',ylabel:'Second evaluation objective'});
    path(root,xs.filter((_,i)=>i%20===0).map(evaluation),axes,'#adb7ca',3);
    for(const key of ['surf',...chosen.filter(k=>k!=='surf')].filter(k=>chosen.includes(k))){
     const method=methods[key];for(const x of points[key]){
@@ -173,7 +162,6 @@ const fmt=v=>v.toFixed(3),sci=v=>v<1e-12?'0':v.toExponential(2);
  gear.addEventListener('change',update);
  segments.addEventListener('change',update);
  lab.querySelectorAll('.coverage-methods input').forEach(e=>e.addEventListener('change',update));
- window.addEventListener('resize',update);
  update();
 }
 
@@ -185,12 +173,13 @@ const fmt=v=>v.toFixed(3),sci=v=>v<1e-12?'0':v.toExponential(2);
   put('#dial-value',fmt(w));put('[data-dial-w]',fmt(w));put('[data-dial-x]',fmt(xv));put('[data-dial-point]',`(${fmt(point[0])}, ${fmt(point[1])})`);put('[data-dial-speed-value]',fmt(velocity));put('[data-dial-length]',fmt(length));put('[data-dial-fraction]',`${(100*fraction).toFixed(1)}%`);
   const theta=Math.PI*(1-w),nx=70+43*Math.cos(theta),ny=78-43*Math.sin(theta),ax=70+52*Math.cos(theta),ay=78-52*Math.sin(theta);
   lab.querySelector('[data-gauge-needle]').setAttribute('d',`M70 78 L${nx} ${ny}`);lab.querySelector('[data-gauge-arc]').setAttribute('d',w===0?'M18 78':`M18 78 A52 52 0 ${w>1?1:0} 1 ${ax} ${ay}`);
-  const front=lab.querySelector('[data-dial-front]'),fp=plot(front,{W:700,square:true,xmax:1.5,ymax:.5,xticks:[0,.5,1,1.5],yticks:[0,.25,.5],xlabel:'h₁(u)',ylabel:'h₂(u)'});
+  const front=lab.querySelector('[data-dial-front]'),fp=plot(front,{compact:true,square:true,xmax:1.5,ymax:.5,xticks:[0,.5,1,1.5],yticks:[0,.25,.5],xlabel:'h₁(u)',ylabel:'h₂(u)'});
   path(front,curve,fp,'#c7d4e0',4);path(front,Array.from({length:121},(_,i)=>objectives(xv*i/120)),fp,teal,5);
   add(front,'circle',{cx:fp.x(point[0]),cy:fp.y(point[1]),r:7,fill:gold,stroke:'white','stroke-width':2});
-  const spRoot=lab.querySelector('[data-dial-speed]'),sp=plot(spRoot,{ymax:9.5,yticks:[0,3,6,9],ylabel:'v(w)'});
+  const dialSize={compact:true,W:fp.W,H:fp.H};
+  const spRoot=lab.querySelector('[data-dial-speed]'),sp=plot(spRoot,{...dialSize,ymax:9.5,yticks:[0,3,6,9],ylabel:'v(w)'});
   path(spRoot,Array.from({length:241},(_,i)=>[i/240,speed(i/240)]),sp,blue);line(spRoot,sp.x(w),sp.y(0),sp.x(w),sp.y(velocity),gold,'4 4');add(spRoot,'circle',{cx:sp.x(w),cy:sp.y(velocity),r:6,fill:gold});
-  const cdfRoot=lab.querySelector('[data-dial-cdf]'),cp=plot(cdfRoot,{ylabel:'Φ(w)'});
+  const cdfRoot=lab.querySelector('[data-dial-cdf]'),cp=plot(cdfRoot,{...dialSize,ylabel:'Φ(w)'});
   path(cdfRoot,Array.from({length:241},(_,i)=>[i/240,phi(i/240)]),cp,teal);line(cdfRoot,cp.x(w),cp.y(0),cp.x(w),cp.y(fraction),gold,'4 4');line(cdfRoot,cp.x(0),cp.y(fraction),cp.x(w),cp.y(fraction),gold,'4 4');add(cdfRoot,'circle',{cx:cp.x(w),cy:cp.y(fraction),r:6,fill:gold});
   put('[data-dial-observation]',`At w = ${fmt(w)}, the solution has traversed ${(100*fraction).toFixed(1)}% of the front. Equal weight steps cover different distances along the curve.`);
   lab.dataset.currentWeight=w;lab.dataset.currentFraction=fraction;
@@ -210,13 +199,14 @@ const fmt=v=>v.toFixed(3),sci=v=>v<1e-12?'0':v.toExponential(2);
    const dot=add(root,'circle',{cx:axes.x(xy[0]),cy:axes.y(xy[1]),r:i===n?7:N>24?3:4,fill:i===n?gold:'#a7bdcb',stroke:'white','stroke-width':1.2,role:'button',tabindex:i===n?'0':'-1','aria-pressed':String(i===n),'aria-label':`Front position ${i} of ${N}, ${(100*i/N).toFixed(1)} percent`,'data-preference-grid-index':i});
    dot.style.cursor='pointer';dot.addEventListener('click',()=>choose(i));dot.addEventListener('keydown',e=>{const move={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(move!==undefined||e.key==='Home'||e.key==='End'){e.preventDefault();choose(e.key==='Home'?0:e.key==='End'?N:n+move);root.querySelector(`[data-preference-grid-index="${+slider.value}"]`).focus();}});
   };
-  const root=lab.querySelector('[data-preference-cdf]'),axes=plot(root,{square:true,xlabel:'w',ylabel:'Φ(w)',xticks:[0,.25,.5,.75,1],yticks:[0,.25,.5,.75,1]});
+  const plotSize={square:true,compact:true,xticks:[0,.25,.5,.75,1],yticks:[0,.25,.5,.75,1]};
+  const root=lab.querySelector('[data-preference-cdf]'),axes=plot(root,{...plotSize,xlabel:'w',ylabel:'Φ(w)'});
   path(root,Array.from({length:301},(_,i)=>[i/300,refinePhi(i/300)]),axes,blue,3);
   line(root,axes.x(0),axes.y(q),axes.x(w),axes.y(q),gold,'5 4');line(root,axes.x(w),axes.y(q),axes.x(w),axes.y(0),gold,'5 4');
   if(w>.015)add(root,'path',{d:`M${axes.x(w)-9} ${axes.y(q)-4}L${axes.x(w)} ${axes.y(q)}L${axes.x(w)-9} ${axes.y(q)+4}`,fill:'none',stroke:gold,'stroke-width':2});
   if(q>.015)add(root,'path',{d:`M${axes.x(w)-4} ${axes.y(0)-9}L${axes.x(w)} ${axes.y(0)}L${axes.x(w)+4} ${axes.y(0)-9}`,fill:'none',stroke:gold,'stroke-width':2});
   for(let i=0;i<=N;i++)mark(root,axes,i,[refineInversePhi(i/N),i/N]);
-  const front=lab.querySelector('[data-preference-front]'),fp=plot(front,{square:true,xlabel:'h₁(𝐮)',ylabel:'h₂(𝐮)',xticks:[0,.25,.5,.75,1],yticks:[0,.25,.5,.75,1]});
+  const front=lab.querySelector('[data-preference-front]'),fp=plot(front,{...plotSize,xlabel:'h₁(𝐮)',ylabel:'h₂(𝐮)'});
   path(front,Array.from({length:301},(_,i)=>refineObjectives(refineOptimum(i/300))),fp,'#bccad8',3);
   path(front,Array.from({length:201},(_,i)=>refineObjectives(refineOptimum(w*i/200))),fp,teal,4);
   for(let i=0;i<=N;i++)mark(front,fp,i,refineObjectives(refineOptimum(refineInversePhi(i/N))));
@@ -278,41 +268,4 @@ for(const figure of document.querySelectorAll('[data-surf-animation]')){
  document.addEventListener('visibilitychange',sync);sync();
 }
 
-// Keep full equations readable and keyboard-scrollable when a panel is narrow.
-for (const equation of document.querySelectorAll('.math-block .katex-display')) {
- const block=equation.closest('.math-block'),hint=block.querySelector('.math-scroll-hint');
- const update=()=>{
-  const scrolls=equation.clientWidth>0&&equation.scrollWidth>equation.clientWidth+1;
-  hint.hidden=!scrolls;
-  if(scrolls){equation.tabIndex=0;equation.setAttribute('role','region');equation.setAttribute('aria-label',block.dataset.equationLabel||'Equation');}
-  else{equation.removeAttribute('tabindex');equation.removeAttribute('role');equation.removeAttribute('aria-label');}
- };
- if('ResizeObserver' in window)new ResizeObserver(update).observe(equation);
- window.addEventListener('resize',update);
- document.fonts?.ready.then(update);
- update();
-}
-
-for (const hint of document.querySelectorAll('.table-hint')) {
-  const table = hint.previousElementSibling;
-  const update = () => {
-    hint.hidden = table.scrollWidth <= table.clientWidth + 1;
-    table.tabIndex = hint.hidden ? -1 : 0;
-  };
-  new ResizeObserver(update).observe(table);
-  document.fonts.ready.then(update);
-}
-
-document.querySelector('[data-copy]').addEventListener('click', async event => {
-  const button = event.currentTarget;
-  const citation = document.getElementById(button.dataset.copy);
-  const status = button.nextElementSibling;
-  try {
-    await navigator.clipboard.writeText(citation.textContent);
-    status.textContent = 'Citation copied.';
-  } catch {
-    window.getSelection().selectAllChildren(citation);
-    status.textContent = 'Citation selected. Use your browser’s Copy command.';
-  }
-});
 })();

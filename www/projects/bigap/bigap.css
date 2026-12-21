@@ -35,6 +35,8 @@
 .bigap-demo { padding: clamp(12px, 3vw, 24px); }
 .bigap-demo input { min-width: 0; }
 .bigap-demo output { font-variant-numeric: tabular-nums; }
+.bigap-sizing-panels > div, .bigap-smoothing-panels > div, .bigap-gradient-panel { position: relative; }
+.plot-formula { position: absolute; font-size: 12px; white-space: nowrap; pointer-events: none; }
 .math-block, .paper-figure {
   margin: 22px 0;
   background: white;

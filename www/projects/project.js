@@ -1,3 +1,17 @@
+// The articles are pre-rendered. Only the changing demo readouts need live TeX.
+function renderProjectMath(target, source) {
+  if (target.dataset.mathSource === source) return;
+  const parts = source.split(/\\\((.+?)\\\)/g);
+  const nodes = parts.map((part, i) => {
+    if (i % 2 === 0) return document.createTextNode(part);
+    const formula = document.createElement('span');
+    katex.render(part, formula);
+    return formula;
+  });
+  target.replaceChildren(...nodes);
+  target.dataset.mathSource = source;
+}
+
 (() => {
 'use strict';
 

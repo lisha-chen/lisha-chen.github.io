@@ -1,6 +1,25 @@
 // Adapted from Liuyuan Jiang's liuyuan-research-site, dist/assets/bigap/.
 // Each demo includes its model so the page works over file:// as well as HTTP.
 
+// Keep TeX labels above the canvas so they can use the same fonts as the article.
+function plotFormula(ctx, tex, x, y, color = '#183451', align = 'center') {
+  const canvas = ctx.canvas;
+  const panel = canvas.parentElement;
+  let label = [...panel.querySelectorAll('.plot-formula')].find(el => el.dataset.tex === tex);
+  if (!label) {
+    label = document.createElement('span');
+    label.className = 'plot-formula';
+    label.dataset.tex = tex;
+    label.setAttribute('aria-hidden', 'true');
+    katex.render(tex, label);
+    panel.append(label);
+  }
+  label.style.left = (canvas.offsetLeft + x) + 'px';
+  label.style.top = (canvas.offsetTop + y) + 'px';
+  label.style.color = color;
+  label.style.transform = align === 'left' ? 'translateY(-80%)' : 'translate(-50%, -80%)';
+}
+
 // boundary
 (() => {
 'use strict';
@@ -328,7 +347,8 @@ const ticks = [-10, 0, 10, 20];
 const switchPosition = findSizeSwitch();
 const switchColor = '#69457f';
 const switchLabel = switchPosition.toFixed(3) + ' µm';
-demo.querySelector('[data-size-switch]').textContent = switchLabel;
+renderProjectMath(demo.querySelector('[data-size-switch]'),
+  '\\(x_{i2}\\approx ' + switchPosition.toFixed(3) + '\\,\\mu\\mathrm{m}\\)');
 
 let rail;
 let drag;
@@ -463,8 +483,8 @@ function drawChart(position, reading, selectedColor) {
   for (const x of [domain[0], cell.reference[1], domain[1]]) {
     label(ctx, x.toFixed(1), mapX(x), bottom + 16);
   }
-  label(ctx, 'Cost difference (×10⁻⁶)', left, 15, 'left');
-  label(ctx, 'xᵢ₂ (µm)', (left + right) / 2, height - 3);
+  plotFormula(ctx, '\\text{Cost difference }(\\times 10^{-6})', left, 15, color.axis, 'left');
+  plotFormula(ctx, 'x_{i2}\\,(\\mu\\mathrm m)', (left + right) / 2, height - 4);
 }
 
 function render() {
@@ -476,13 +496,13 @@ function render() {
   positionLabel.value = position.toFixed(2) + ' µm';
   wireLabel.textContent = reading.wireLoad.toFixed(3) + ' fF';
   const gap = reading.costChange * 1e6;
-  gapLabel.textContent = gap.toFixed(2).replace('-', '−') + ' × 10⁻⁶';
+  renderProjectMath(gapLabel, '\\(' + gap.toFixed(2) + '\\times 10^{-6}\\)');
   const status = choice === 1
-    ? 'Selected: NOR2_X2 (yᵢ = 1). The timing savings outweigh the extra area and leakage.'
+    ? 'Selected NOR2_X2 (\\(y_i=1\\)). The timing savings outweigh the extra area and leakage.'
     : choice === 0
-      ? 'Selected: NOR2_X1 (yᵢ = 0). The timing savings from X2 are too small to offset its extra cost.'
+      ? 'Selected NOR2_X1 (\\(y_i=0\\)). The timing savings from X2 are too small to offset its extra cost.'
       : 'Both sizes have the same lower-level cost.';
-  if (result.textContent !== status) result.textContent = status;
+  renderProjectMath(result, status);
   result.style.setProperty('--sizing-choice', selectedColor);
   drawPlacement(position, selectedColor, sizeLabel);
   drawChart(position, reading, selectedColor);
@@ -689,7 +709,7 @@ function drawDisk(position, rho) {
   line(ctx, [[left, Y(x2)], [right, Y(x2)]], colors.raw, 1, [2, 4]);
   label(ctx, 'Corridor 1', X(-0.37), Y(-0.08), 'center', colors.smooth);
   label(ctx, 'Corridor 3', X(-0.04), Y(-0.32), 'center', '#925b16');
-  label(ctx, 'x₁ = x₂', X(-0.05) + 4, top - 6, 'center', colors.switch);
+  plotFormula(ctx, 'x_1=x_2', X(-0.05) + 4, top - 6, colors.switch);
 
   if (rho > 0) {
     ctx.beginPath();
@@ -701,9 +721,9 @@ function drawDisk(position, rho) {
     ctx.stroke();
   }
   dot(ctx, X(position), Y(x2), 4.5, '#354ac6', '#fff');
-  label(ctx, 'x', X(position) + 8, Y(x2) - 7, 'left', '#354ac6');
-  label(ctx, 'x₁', (left + right) / 2, height - 2);
-  label(ctx, 'x₂', left, top - 6, 'left');
+  plotFormula(ctx, 'x', X(position) + 8, Y(x2) - 7, '#354ac6', 'left');
+  plotFormula(ctx, 'x_1', (left + right) / 2, height - 4);
+  plotFormula(ctx, 'x_2', left, top - 6, colors.ink, 'left');
 }
 
 function sliceAxes(canvas, position, rho, low, high, yTicks, title, digits) {
@@ -732,7 +752,7 @@ function sliceAxes(canvas, position, rho, low, high, yTicks, title, digits) {
   for (const v of [slice[0], x2, slice[1]]) {
     label(ctx, format(v, 2), X(v), bottom + 16);
   }
-  label(ctx, 'x₁', (left + right) / 2, height - 3);
+  plotFormula(ctx, 'x_1', (left + right) / 2, height - 4);
   label(ctx, title, left, top - 5, 'left');
   return {ctx, X, Y};
 }
@@ -792,11 +812,11 @@ function updateGradientReadings(position, rho) {
     description = 'At the cut switch with zero smoothing, the slopes approaching the switch from the left and right are different. The gradient is undefined there.';
   } else if (rho > 0) {
     const direction = second < 0
-      ? 'A descent step would increase x₂, so projection fixes it at −0.2.'
-      : 'A descent step can decrease x₂ within the design box.';
+      ? 'A descent step would increase \\(x_2\\), so projection fixes it at \\(-0.2\\).'
+      : 'A descent step can decrease \\(x_2\\) within the design box.';
     description = direction + ' A small projected-gradient norm means the feasible step barely moves the design.';
   }
-  if (status.textContent !== description) status.textContent = description;
+  renderProjectMath(status, description);
 }
 
 function render() {
@@ -809,13 +829,13 @@ function render() {
   demo.querySelector('[data-smoothing-value]').textContent = format(smoothedPenalty(position, rho), 5);
   demo.querySelector('[data-smoothing-minimum]').textContent = format(minimum, 4);
   const status = demo.querySelector('[data-smoothing-status]');
-  let description = 'At ϱ = 0, the two curves coincide and the penalty has a kink at the cut switch.';
+  let description = 'At \\(\\varrho=0\\), the two curves coincide and the penalty has a kink at the cut switch.';
   if (rho > 0) {
     const intersects = Math.abs(position - x2) < Math.SQRT2 * rho;
     const region = intersects ? 'The disk spans both cut regions.' : 'The disk lies on one side of the cut switch.';
     description = region + ' The shaded interval on the penalty plot shows the positions whose disks cross the switch.';
   }
-  if (status.textContent !== description) status.textContent = description;
+  renderProjectMath(status, description);
   drawDisk(position, rho);
   drawCurve(position, rho, minimum);
   drawGradient(position, rho, minimum);

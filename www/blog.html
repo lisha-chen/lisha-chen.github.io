@@ -11,13 +11,22 @@
 <link rel="stylesheet" href="scrollbars.css?v=20261011-overflow-arrows" type="text/css" />
 <link rel="stylesheet" href="font-awesome/css/font-awesome.min.css">
 <title>Blog | Lisha Chen</title>
+<link rel="stylesheet" href="paper-resources.css" type="text/css" />
 <style type="text/css">
 .blog-post {
     display: grid;
-    grid-template-columns: min(32%, 240px) 1fr;
+    grid-template-columns: min(32%, 240px) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(12px, 3vw, 24px);
+    column-gap: clamp(12px, 3vw, 24px);
 }
+.blog-post .news-resources {
+    display: flex;
+    margin-top: 10px;
+}
+.blog-toggles { display: inline-flex; gap: inherit; }
+.blog-details { grid-column: 2; min-width: 0; }
+.blog-details p { margin: 12px 0 0; text-align: left; }
+.blog-thumbnail, .blog-post-link, .blog-post img { display: block; }
 .blog-post img {
     width: 100%;
     height: auto;
@@ -46,13 +55,17 @@
     color: #62596e;
 }
 .blog-post-meta span { white-space: nowrap; }
-.blog-post:hover, .blog-post:focus-visible {
+.blog-thumbnail:hover, .blog-post-link:hover, .blog-post-link:focus-visible {
     color: #14003a;
     border-bottom: none;
 }
-.blog-post:hover .blog-post-title, .blog-post:focus-visible .blog-post-title {
+.blog-post-link:hover .blog-post-title, .blog-post-link:focus-visible .blog-post-title {
     text-decoration: underline solid gray 1px;
     text-underline-offset: 5px;
+}
+@media (max-width: 840px) {
+    .blog-post .news-resources { gap: 8px; }
+    .blog-thumbnail { align-self: start; }
 }
 </style>
 </head>
@@ -96,20 +109,69 @@
 <div id="toptitle">
 <h1>Blog</h1>
 </div>
-<a class="blog-post" href="projects/bigap/index.html">
-  <img src="projects/bigap/assets/blog-thumbnail.png" width="720" height="285" alt="" />
-  <span>
-    <span class="blog-post-title">BiGAP: Bilevel Optimization with Discrete Submodular Lower Levels</span>
-    <span class="blog-post-meta"><span>Liuyuan Jiang</span>, <span>Daiyuan Li</span>, <span>Chen-Chia Chang</span>, <span>Wan-Hsuan Lin</span>, <span>Lisha Chen</span> &middot; ICLR&nbsp;2027</span>
-  </span>
-</a>
-<a class="blog-post" href="projects/surf/index.html">
-  <img src="projects/surf/assets/blog-thumbnail.png" width="1122" height="430" alt="" />
-  <span>
-    <span class="blog-post-title">SURF: Steering the Scalarization Weight to Uniformly Traverse the Pareto Front</span>
-    <span class="blog-post-meta">Liuyuan Jiang, Chentong Huang, Lisha Chen &middot; NeurIPS 2026</span>
-  </span>
-</a>
+<article class="blog-post">
+  <a class="blog-thumbnail" href="projects/bigap/index.html" tabindex="-1" aria-hidden="true"><img src="projects/bigap/assets/blog-thumbnail.png" width="720" height="285" alt="" /></a>
+  <div class="blog-info">
+    <a class="blog-post-link" href="projects/bigap/index.html">
+      <span class="blog-post-title">Bilevel Optimization with Discrete Submodular Lower Levels for EDA</span>
+      <span class="blog-post-meta"><span>Liuyuan Jiang</span>, <span>Daiyuan Li</span>, <span>Chen-Chia Chang</span>, <span>Wan-Hsuan Lin</span>, <span>Lisha Chen</span> &middot; ICLR&nbsp;2027</span>
+    </a>
+    <div class="news-resources">
+      <a class="bibtex-toggle" href="https://openreview.net/pdf?id=gvdDKcsWdu">Paper</a>
+      <a class="bibtex-toggle" href="https://github.com/Liuyuan999/Submodular_bilevel">Code</a>
+      <span class="blog-toggles">
+        <button type="button" class="bibtex-toggle news-detail-toggle" aria-expanded="false" aria-controls="bigap-description" onclick="toggleNewsDetail(this)"><span class="toggle-triangle" aria-hidden="true"></span>TL;DR</button>
+        <button type="button" class="bibtex-toggle news-detail-toggle" aria-expanded="false" aria-controls="bigap-bibtex" onclick="toggleNewsDetail(this)"><span class="toggle-triangle" aria-hidden="true"></span>BibTeX</button>
+      </span>
+    </div>
+  </div>
+  <div class="blog-details">
+    <p id="bigap-description" hidden>In chip design, a small shift in cell placement can change the optimal gate size. BiGAP handles such discrete decisions via bilevel optimization. The upper level refines cell positions while anticipating the lower level’s gate choices. For each placement, the lower level selects one of two sizes per eligible gate to minimize a weighted sum of estimated delay, area, and leakage power.</p>
+    <div id="bigap-bibtex" class="bibtex-entry" hidden>
+    <button type="button" class="bibtex-toggle bibtex-copy" aria-label="Copy BibTeX to clipboard" aria-live="polite" onclick="copyBibtex(this)">Copy</button>
+    <pre><code>@inproceedings{jiang2027bigap,
+  author    = {Jiang, Liuyuan and Li, Daiyuan and Chang, Chen-Chia and Lin, Wan-Hsuan and Chen, Lisha},
+  title     = {Bilevel Optimization with Discrete Submodular Lower Levels},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=gvdDKcsWdu}
+}</code></pre>
+    </div>
+  </div>
+</article>
+<article class="blog-post">
+  <a class="blog-thumbnail" href="projects/surf/index.html" tabindex="-1" aria-hidden="true"><img src="projects/surf/assets/blog-thumbnail.png" width="1122" height="430" alt="" /></a>
+  <div class="blog-info">
+    <a class="blog-post-link" href="projects/surf/index.html">
+      <span class="blog-post-title">SURF: Steering the Scalarization Weight to Uniformly Traverse the Pareto Front</span>
+      <span class="blog-post-meta">Liuyuan Jiang, Chentong Huang, Lisha Chen &middot; NeurIPS 2026</span>
+    </a>
+    <div class="news-resources">
+      <a class="bibtex-toggle" href="https://arxiv.org/abs/2605.20619">Paper</a>
+      <a class="bibtex-toggle" href="files/neurips2026_surf/SURF_slides_NIPS26.pdf">Slides</a>
+      <a class="bibtex-toggle" href="https://nips.cc/media/PosterPDFs/NeurIPS%202026/155157.png?t=1796326407.7823472">Poster</a>
+      <a class="bibtex-toggle" href="https://github.com/Liuyuan999/MOO_Uniform_PF">Code</a>
+      <a class="bibtex-toggle" href="projects/surf/index.html#talk">Talk</a>
+      <span class="blog-toggles">
+        <button type="button" class="bibtex-toggle news-detail-toggle" aria-expanded="false" aria-controls="surf-description" onclick="toggleNewsDetail(this)"><span class="toggle-triangle" aria-hidden="true"></span>TL;DR</button>
+        <button type="button" class="bibtex-toggle news-detail-toggle" aria-expanded="false" aria-controls="surf-bibtex" onclick="toggleNewsDetail(this)"><span class="toggle-triangle" aria-hidden="true"></span>BibTeX</button>
+      </span>
+    </div>
+  </div>
+  <div class="blog-details">
+    <p id="surf-description" hidden>SURF studies how scalarization weights control the traversal speed along the Pareto front by analyzing the Pareto front geometry. Building on this, SURF proposes a geometry-guided weight sampling rule for uniform Pareto-front coverage. We apply the method to multi-objective RL and multi-objective LLM alignment.</p>
+    <div id="surf-bibtex" class="bibtex-entry" hidden>
+    <button type="button" class="bibtex-toggle bibtex-copy" aria-label="Copy BibTeX to clipboard" aria-live="polite" onclick="copyBibtex(this)">Copy</button>
+    <pre><code>@inproceedings{jiang2026surf,
+  author    = {Jiang, Liuyuan and Huang, Chentong and Chen, Lisha},
+  title     = {{SURF}: Steering the Scalarization Weight to Uniformly Traverse the {Pareto} Front},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2605.20619}
+}</code></pre>
+    </div>
+  </div>
+</article>
 </div>
 <div id="footer-container">
 <div id="footer">
@@ -121,6 +183,7 @@
 </div>
 </div>
 </div>
+<script src="paper-resources.js"></script>
 <script src="navigation.js?v=20261009-smile"></script>
 <script src="scrollbars.js?v=20261011-overflow-arrows"></script>
 </body>

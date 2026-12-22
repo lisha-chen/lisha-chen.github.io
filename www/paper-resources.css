@@ -1,0 +1,85 @@
+.bibtex-toggle {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    vertical-align: middle;
+    background: transparent;
+    color: #14003a;
+    border: 1px solid #14003a;
+    border-radius: 3px;
+    padding: 1px 6px;
+    font: inherit;
+    line-height: 1.5;
+    text-decoration: none;
+    cursor: pointer;
+}
+.news-filter,
+.news-resources .bibtex-toggle {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    font-size: 14px;
+}
+.bibtex-toggle:hover,
+.bibtex-toggle:focus-visible {
+    background-color: #14003a;
+    color: white;
+    border-color: #14003a;
+    text-decoration: none;
+}
+.news-resources {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75em;
+    vertical-align: baseline;
+}
+.news-detail-toggle {
+    position: relative;
+    padding-left: 18px;
+}
+.toggle-triangle {
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 6px solid #14003a;
+    transform: translateY(-50%);
+    transition: transform 0.15s ease;
+}
+.news-detail-toggle[aria-expanded="true"] .toggle-triangle {
+    transform: translateY(-50%) rotate(90deg);
+}
+.news-detail-toggle:hover .toggle-triangle,
+.news-detail-toggle:focus-visible .toggle-triangle {
+    border-left-color: white;
+}
+.bibtex-entry {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 160px;
+    margin: 8px 0;
+    padding: 32px 8px 8px;
+    border: 1px solid #ddd;
+    background: #f5f3f7;
+}
+.bibtex-entry pre {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: auto;
+    white-space: pre;
+    overflow-wrap: normal;
+    font-size: small;
+}
+.bibtex-copy {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    padding: 1px 5px;
+    font-size: small;
+    line-height: 1.35;
+}
